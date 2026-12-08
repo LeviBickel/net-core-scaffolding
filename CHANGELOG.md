@@ -2,7 +2,7 @@
 
 All notable changes to the "net-core-scaffolding" extension will be documented in this file.
 
-## [Unreleased]
+## [0.0.28] - 2026-12-08
 
 ### Security
 - Fixed 6 dependency vulnerabilities (1 critical, 1 high, 4 moderate) in the build and test tooling:

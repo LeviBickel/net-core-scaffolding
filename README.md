@@ -188,7 +188,13 @@ Absolutely! This extension is fully compatible with `.pubxml` files created in V
 
 ## 📝 Release Notes
 
-### 0.0.27 (Latest)
+### 0.0.28 (Latest)
+- **🔒 SECURITY**: Resolved 6 dependency vulnerabilities (1 critical, 1 high, 4 moderate) in the extension's build and test tooling — `npm audit` reports zero vulnerabilities
+  - Patched `cross-spawn` (critical Windows command injection), `minimatch` (high) and `glob`
+- **🧪 TESTING**: Added an automated test suite that loads the packaged extension in VS Code and checks it activates and registers every command, plus unit tests for the scaffolding and publishing helpers
+- No functional changes to scaffolding or publishing
+
+### 0.0.27
 - **🔒 SECURITY**: Resolved 17 dependency vulnerabilities (1 critical, 2 high, 13 moderate, 1 low) in the extension's build and packaging tooling — `npm audit` reports zero vulnerabilities
   - Patched `shell-quote` (critical command injection), `@azure/msal-node` (high), `glob`, `minimatch`, `qs` and `serialize-javascript`
   - No functional changes — the bundled extension code is identical to 0.0.26
