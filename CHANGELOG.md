@@ -4,6 +4,13 @@ All notable changes to the "net-core-scaffolding" extension will be documented i
 
 ## [Unreleased]
 
+### Security
+- Fixed 6 dependency vulnerabilities (1 critical, 1 high, 4 moderate) in the build and test tooling:
+  - `cross-spawn` 6.0.6/7.0.6 to 6.0.10/7.1.2 - command and argument injection on Windows (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f, critical); used by `eslint`, `npm-run-all` and `c8`
+  - `minimatch` 11.0.5 to 11.0.12 - quadratic compile time, `escape()` mismatch and pattern-cache memory exhaustion (GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75, high)
+  - `glob` 14.0.4 to 14.0.9 - `ignore` pattern brace-expansion limit and absolute-`ignore` bypass (GHSA-qxr8-q827-836c, GHSA-c6wh-w8c3-cv3g, moderate); this affected `@vscode/test-cli`, `mocha`, `c8` and `test-exclude`
+- **✅ VERIFIED**: Zero vulnerabilities detected (`npm audit`). None of these packages are bundled into the extension
+
 ### Development
 - Added an automated test suite (`npm test`) that runs against the real shipped code: unit tests for the scaffolding/publishing helpers, smoke tests that load the bundled extension in VS Code and check every contributed command is registered, and packaging checks on the `.vsix` contents
 - Moved the VS Code-independent helpers from `extension.ts` into `helpers.ts` so they can be unit tested. No functional changes
